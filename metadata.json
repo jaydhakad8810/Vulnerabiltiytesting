@@ -1,0 +1,5 @@
+{
+  "name": "SentinelAI - Web Vulnerability Scanner",
+  "description": "An AI-powered web security platform for automated vulnerability detection, analysis, and remediation suggestions.",
+  "requestFramePermissions": []
+}
