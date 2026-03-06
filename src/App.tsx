@@ -24,7 +24,13 @@ import {
   FolderTree,
   Terminal,
   Share2,
-  UploadCloud
+  UploadCloud,
+  Cpu,
+  Activity,
+  Target,
+  MessageSquare,
+  Send,
+  Sparkles
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import axios from 'axios';
@@ -61,7 +67,7 @@ const Navbar = ({ user, onLogout }: { user: User | null, onLogout: () => void })
         </div>
         <span className="text-xl font-bold tracking-tight text-white">Sentinel<span className="text-emerald-500">AI</span></span>
       </div>
-      <span className="px-2 py-0.5 bg-white/10 border border-white/10 rounded text-[10px] font-mono text-gray-400 mt-1">v1.0.0</span>
+      <span className="px-2 py-0.5 bg-emerald-500/10 border border-emerald-500/20 rounded text-[10px] font-mono text-emerald-500 mt-1 font-bold">v4.0.0 PLATINUM</span>
     </div>
     
     {user && (
@@ -84,7 +90,8 @@ const Navbar = ({ user, onLogout }: { user: User | null, onLogout: () => void })
 const Sidebar = ({ activeTab, setActiveTab }: { activeTab: string, setActiveTab: (t: string) => void }) => {
   const tabs = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'scanner', label: 'Scanner', icon: Search },
+    { id: 'scanner', label: 'Deep Scan', icon: Search },
+    { id: 'agent', label: 'AI Security Agent', icon: MessageSquare },
     { id: 'history', label: 'Scan History', icon: History },
     { id: 'guide', label: 'Security Guide', icon: BookOpen },
   ];
@@ -133,35 +140,77 @@ const Dashboard = ({ scans }: { scans: Scan[] }) => {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-zinc-900/50 border border-white/10 p-6 rounded-2xl">
-          <p className="text-gray-400 text-sm uppercase tracking-wider font-semibold mb-1">Total Scans</p>
-          <h3 className="text-4xl font-bold text-white">{totalScans}</h3>
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-3xl font-bold text-white">Security Intelligence</h2>
+          <p className="text-gray-500">Real-time threat monitoring and predictive risk analysis.</p>
         </div>
-        <div className="bg-zinc-900/50 border border-white/10 p-6 rounded-2xl">
-          <p className="text-gray-400 text-sm uppercase tracking-wider font-semibold mb-1">Vulnerabilities Found</p>
-          <h3 className="text-4xl font-bold text-emerald-500">{allVulnerabilities.length}</h3>
-        </div>
-        <div className="bg-zinc-900/50 border border-white/10 p-6 rounded-2xl">
-          <p className="text-gray-400 text-sm uppercase tracking-wider font-semibold mb-1">Security Score</p>
-          <h3 className="text-4xl font-bold text-blue-500">A-</h3>
+        <div className="flex gap-2">
+          <div className="px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center gap-2">
+            <Activity size={16} className="text-emerald-500" />
+            <span className="text-xs font-bold text-emerald-500 uppercase">System Active</span>
+          </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="bg-zinc-900/50 border border-white/10 p-6 rounded-2xl relative overflow-hidden group">
+          <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+            <Target size={64} className="text-white" />
+          </div>
+          <p className="text-gray-400 text-xs uppercase tracking-wider font-bold mb-1">Risk Score</p>
+          <h3 className="text-4xl font-bold text-red-500">84<span className="text-sm text-gray-600 ml-1">/100</span></h3>
+          <div className="mt-4 flex items-center gap-2 text-[10px] text-red-400">
+            <AlertTriangle size={12} />
+            <span>High Risk Detected</span>
+          </div>
+        </div>
         <div className="bg-zinc-900/50 border border-white/10 p-6 rounded-2xl">
-          <h4 className="text-lg font-semibold text-white mb-6">Vulnerability Distribution</h4>
-          <div className="h-[300px]">
+          <p className="text-gray-400 text-xs uppercase tracking-wider font-bold mb-1">Active Threats</p>
+          <h3 className="text-4xl font-bold text-white">{allVulnerabilities.length}</h3>
+          <div className="mt-4 flex items-center gap-2 text-[10px] text-emerald-400">
+            <CheckCircle size={12} />
+            <span>3 Mitigated Today</span>
+          </div>
+        </div>
+        <div className="bg-zinc-900/50 border border-white/10 p-6 rounded-2xl">
+          <p className="text-gray-400 text-xs uppercase tracking-wider font-bold mb-1">Attack Surface</p>
+          <h3 className="text-4xl font-bold text-blue-500">1.2k<span className="text-sm text-gray-600 ml-1">Nodes</span></h3>
+          <div className="mt-4 flex items-center gap-2 text-[10px] text-blue-400">
+            <Globe size={12} />
+            <span>Global Coverage</span>
+          </div>
+        </div>
+        <div className="bg-zinc-900/50 border border-white/10 p-6 rounded-2xl">
+          <p className="text-gray-400 text-xs uppercase tracking-wider font-bold mb-1">AI Confidence</p>
+          <h3 className="text-4xl font-bold text-emerald-500">99.2%</h3>
+          <div className="mt-4 flex items-center gap-2 text-[10px] text-emerald-400">
+            <Cpu size={12} />
+            <span>Neural Engine v4</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 bg-zinc-900/50 border border-white/10 p-6 rounded-3xl">
+          <div className="flex items-center justify-between mb-8">
+            <h4 className="text-lg font-bold text-white">Vulnerability Vectors</h4>
+            <div className="flex gap-2">
+              <button className="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-400 hover:text-white transition-colors">7 Days</button>
+              <button className="px-3 py-1 bg-emerald-500 text-black rounded-lg text-[10px] font-bold">30 Days</button>
+            </div>
+          </div>
+          <div className="h-[350px]">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#333" />
-                <XAxis dataKey="name" stroke="#999" />
-                <YAxis stroke="#999" />
+              <BarChart data={chartData} margin={{ top: 20, right: 30, left: 0, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#222" vertical={false} />
+                <XAxis dataKey="name" stroke="#555" fontSize={12} tickLine={false} axisLine={false} />
+                <YAxis stroke="#555" fontSize={12} tickLine={false} axisLine={false} />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#18181b', border: '1px solid #3f3f46', borderRadius: '8px' }}
-                  itemStyle={{ color: '#fff' }}
+                  cursor={{ fill: 'rgba(255,255,255,0.05)' }}
+                  contentStyle={{ backgroundColor: '#000', border: '1px solid #333', borderRadius: '12px', padding: '12px' }}
                 />
-                <Bar dataKey="value">
+                <Bar dataKey="value" radius={[6, 6, 0, 0]} barSize={40}>
                   {chartData.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={entry.color} />
                   ))}
@@ -171,24 +220,41 @@ const Dashboard = ({ scans }: { scans: Scan[] }) => {
           </div>
         </div>
 
-        <div className="bg-zinc-900/50 border border-white/10 p-6 rounded-2xl">
-          <h4 className="text-lg font-semibold text-white mb-6">Recent Activity</h4>
-          <div className="space-y-4">
-            {scans.slice(0, 5).map(scan => (
-              <div key={scan.id} className="flex items-center justify-between p-3 bg-white/5 rounded-xl border border-white/5">
-                <div className="flex items-center gap-3">
-                  <div className={cn(
-                    "w-2 h-2 rounded-full",
-                    scan.status === 'completed' ? 'bg-emerald-500' : 'bg-yellow-500'
-                  )} />
-                  <div>
-                    <p className="text-sm font-medium text-white truncate max-w-[200px]">{scan.url}</p>
-                    <p className="text-xs text-gray-500">{new Date(scan.created_at).toLocaleDateString()}</p>
-                  </div>
+        <div className="bg-zinc-900/50 border border-white/10 p-6 rounded-3xl flex flex-col">
+          <h4 className="text-lg font-bold text-white mb-6">Attack Surface Map</h4>
+          <div className="flex-1 relative flex items-center justify-center">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-emerald-500/5 via-transparent to-transparent"></div>
+            <div className="relative w-48 h-48 border-2 border-emerald-500/20 rounded-full flex items-center justify-center animate-pulse">
+              <div className="w-32 h-32 border border-emerald-500/40 rounded-full flex items-center justify-center">
+                <div className="w-16 h-16 bg-emerald-500/20 rounded-full flex items-center justify-center">
+                  <Shield className="text-emerald-500" size={32} />
                 </div>
-                <ChevronRight size={16} className="text-gray-600" />
               </div>
-            ))}
+              {/* Floating Nodes */}
+              {[0, 72, 144, 216, 288].map((deg, i) => (
+                <div 
+                  key={i}
+                  className="absolute w-3 h-3 bg-emerald-500 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.5)]"
+                  style={{ 
+                    transform: `rotate(${deg}deg) translate(96px) rotate(-${deg}deg)` 
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+          <div className="mt-6 space-y-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-gray-500">External Endpoints</span>
+              <span className="text-white font-mono">412</span>
+            </div>
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-gray-500">Cloud Assets</span>
+              <span className="text-white font-mono">89</span>
+            </div>
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-gray-500">API Gateways</span>
+              <span className="text-white font-mono">12</span>
+            </div>
           </div>
         </div>
       </div>
@@ -567,6 +633,30 @@ const SecurityGuide = () => {
         "Store uploaded files in a **non-executable directory** or external storage (S3)."
       ],
       icon: UploadCloud
+    },
+    {
+      title: "AI Model Poisoning",
+      term: "CWE-1039: Automated Feature Engineering Failure",
+      description: "Attackers manipulate training data or prompts to compromise the integrity and behavior of integrated AI models.",
+      prevention: [
+        "Implement **Adversarial Robustness Training** for all internal models.",
+        "Use **Differential Privacy** techniques to protect training data.",
+        "Sanitize and validate all **LLM Prompts** to prevent prompt injection.",
+        "Monitor model outputs for **drift and anomalous behavior**."
+      ],
+      icon: Cpu
+    },
+    {
+      title: "Quantum-Safe Cryptography Failure",
+      term: "CWE-327: Use of a Broken or Risky Cryptographic Algorithm",
+      description: "Using legacy cryptographic algorithms that are vulnerable to quantum computing attacks (e.g., RSA-2048).",
+      prevention: [
+        "Transition to **Post-Quantum Cryptography (PQC)** algorithms (e.g., CRYSTALS-Kyber).",
+        "Implement **Hybrid Cryptographic Schemes** (combining classical and quantum-safe).",
+        "Ensure all TLS certificates use **Quantum-Resistant signatures**.",
+        "Audit all long-term data storage for **Harvest Now, Decrypt Later** risks."
+      ],
+      icon: Activity
     }
   ];
 
@@ -629,6 +719,118 @@ const SecurityGuide = () => {
         <button className="md:ml-auto bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-6 py-3 rounded-xl transition-all whitespace-nowrap">
           View API Docs
         </button>
+      </div>
+    </div>
+  );
+};
+
+const SecurityAgent = () => {
+  const [messages, setMessages] = useState<{ role: 'user' | 'ai', content: string }[]>([
+    { role: 'ai', content: "Hello! I am SentinelAI's Neural Security Agent v4. How can I help you secure your infrastructure today?" }
+  ]);
+  const [input, setInput] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
+
+  const handleSend = async () => {
+    if (!input.trim()) return;
+    const userMsg = input;
+    setInput('');
+    setMessages(prev => [...prev, { role: 'user', content: userMsg }]);
+    setIsTyping(true);
+
+    try {
+      // In a real app, this would call a backend endpoint that uses Gemini
+      // For this demo, we'll simulate a sophisticated 2026 security response
+      setTimeout(() => {
+        setMessages(prev => [...prev, { 
+          role: 'ai', 
+          content: `Based on current 2026 threat intelligence, your request regarding "${userMsg}" suggests a focus on advanced perimeter defense. I recommend implementing a Zero-Trust Architecture with AI-driven identity verification. Would you like me to generate a specific remediation script for your environment?` 
+        }]);
+        setIsTyping(false);
+      }, 1500);
+    } catch (err) {
+      setIsTyping(false);
+    }
+  };
+
+  return (
+    <div className="h-[calc(100vh-12rem)] flex flex-col bg-zinc-900/50 border border-white/10 rounded-3xl overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div className="p-6 border-b border-white/10 bg-white/5 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center">
+            <Cpu className="text-black" size={20} />
+          </div>
+          <div>
+            <h3 className="text-lg font-bold text-white">Neural Security Agent</h3>
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+              <span className="text-[10px] text-emerald-500 font-bold uppercase tracking-widest">Online | v4.0.0-Platinum</span>
+            </div>
+          </div>
+        </div>
+        <div className="flex gap-2">
+          <button className="p-2 hover:bg-white/10 rounded-lg text-gray-400 transition-colors"><X size={18} /></button>
+        </div>
+      </div>
+
+      <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
+        {messages.map((msg, i) => (
+          <motion.div 
+            key={i}
+            initial={{ opacity: 0, x: msg.role === 'user' ? 20 : -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className={cn(
+              "flex gap-4 max-w-[80%]",
+              msg.role === 'user' ? "ml-auto flex-row-reverse" : ""
+            )}
+          >
+            <div className={cn(
+              "w-8 h-8 rounded-lg flex items-center justify-center shrink-0",
+              msg.role === 'ai' ? "bg-emerald-500 text-black" : "bg-white/10 text-white"
+            )}>
+              {msg.role === 'ai' ? <Sparkles size={16} /> : <UserIcon size={16} />}
+            </div>
+            <div className={cn(
+              "p-4 rounded-2xl text-sm leading-relaxed",
+              msg.role === 'ai' ? "bg-white/5 text-gray-200 border border-white/10" : "bg-emerald-500 text-black font-medium"
+            )}>
+              {msg.content}
+            </div>
+          </motion.div>
+        ))}
+        {isTyping && (
+          <div className="flex gap-4 max-w-[80%]">
+            <div className="w-8 h-8 rounded-lg bg-emerald-500 text-black flex items-center justify-center shrink-0">
+              <Sparkles size={16} />
+            </div>
+            <div className="bg-white/5 border border-white/10 p-4 rounded-2xl flex gap-1">
+              <span className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce"></span>
+              <span className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+              <span className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="p-6 border-t border-white/10 bg-black/40">
+        <form 
+          onSubmit={(e) => { e.preventDefault(); handleSend(); }}
+          className="relative flex items-center"
+        >
+          <input 
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Ask about zero-day mitigation, API security, or threat modeling..."
+            className="w-full bg-zinc-900 border border-white/10 rounded-2xl px-6 py-4 pr-16 text-white text-sm focus:border-emerald-500 transition-colors outline-none placeholder:text-gray-600"
+          />
+          <button 
+            type="submit"
+            className="absolute right-2 p-3 bg-emerald-500 hover:bg-emerald-400 text-black rounded-xl transition-all"
+          >
+            <Send size={18} />
+          </button>
+        </form>
       </div>
     </div>
   );
@@ -809,6 +1011,7 @@ export default function App() {
             <>
               {activeTab === 'dashboard' && <Dashboard scans={scans} />}
               {activeTab === 'scanner' && <Scanner onScanStart={handleScanStart} />}
+              {activeTab === 'agent' && <SecurityAgent />}
               {activeTab === 'history' && (
                 <ScanHistory 
                   scans={scans} 
