@@ -15,7 +15,16 @@ import {
   User as UserIcon,
   Zap,
   Lock,
-  FileText
+  FileText,
+  BookOpen,
+  ShieldCheck,
+  Code2,
+  Globe,
+  Database,
+  FolderTree,
+  Terminal,
+  Share2,
+  UploadCloud
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import axios from 'axios';
@@ -45,11 +54,14 @@ const api = axios.create({
 
 const Navbar = ({ user, onLogout }: { user: User | null, onLogout: () => void }) => (
   <nav className="fixed top-0 left-0 right-0 h-16 bg-black/90 backdrop-blur-md border-b border-white/10 z-50 flex items-center justify-between px-6">
-    <div className="flex items-center gap-2">
-      <div className="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center">
-        <Shield className="text-black w-6 h-6" />
+    <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
+        <div className="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center">
+          <Shield className="text-black w-6 h-6" />
+        </div>
+        <span className="text-xl font-bold tracking-tight text-white">Sentinel<span className="text-emerald-500">AI</span></span>
       </div>
-      <span className="text-xl font-bold tracking-tight text-white">Sentinel<span className="text-emerald-500">AI</span></span>
+      <span className="px-2 py-0.5 bg-white/10 border border-white/10 rounded text-[10px] font-mono text-gray-400 mt-1">v1.0.0</span>
     </div>
     
     {user && (
@@ -74,6 +86,7 @@ const Sidebar = ({ activeTab, setActiveTab }: { activeTab: string, setActiveTab:
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'scanner', label: 'Scanner', icon: Search },
     { id: 'history', label: 'Scan History', icon: History },
+    { id: 'guide', label: 'Security Guide', icon: BookOpen },
   ];
 
   return (
@@ -433,6 +446,194 @@ const ReportView = ({ scan, onBack }: { scan: Scan, onBack: () => void }) => {
   );
 };
 
+const SecurityGuide = () => {
+  const guides = [
+    {
+      title: "SQL Injection (SQLi)",
+      term: "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+      description: "Occurs when untrusted data is inserted into a database query, allowing attackers to manipulate the query logic.",
+      prevention: [
+        "Use **Prepared Statements** (Parameterized Queries) for all database interactions.",
+        "Utilize **Object-Relational Mapping (ORM)** libraries which handle escaping automatically.",
+        "Implement **Principle of Least Privilege** for database accounts.",
+        "Validate and sanitize all user inputs against a strict allowlist."
+      ],
+      icon: Database
+    },
+    {
+      title: "Cross-Site Scripting (XSS)",
+      term: "CWE-79: Improper Neutralization of Input During Web Page Generation",
+      description: "Allows attackers to inject malicious scripts into web pages viewed by other users.",
+      prevention: [
+        "Apply **Context-Aware Output Encoding** (e.g., HTML entity encoding).",
+        "Implement a strict **Content Security Policy (CSP)** to restrict script sources.",
+        "Use modern frontend frameworks (React/Vue) that auto-escape content.",
+        "Set the `HttpOnly` flag on sensitive cookies to prevent script access."
+      ],
+      icon: Code2
+    },
+    {
+      title: "Cross-Site Request Forgery (CSRF)",
+      term: "CWE-352: Cross-Site Request Forgery",
+      description: "Tricks a victim into submitting a malicious request to a web application where they are authenticated.",
+      prevention: [
+        "Use **Anti-CSRF Tokens** (Synchronizer Token Pattern) for state-changing requests.",
+        "Set the `SameSite` attribute on cookies to `Lax` or `Strict`.",
+        "Verify the `Origin` and `Referer` headers on the server side.",
+        "Implement re-authentication for sensitive actions (e.g., password change)."
+      ],
+      icon: ShieldCheck
+    },
+    {
+      title: "Broken Authentication",
+      term: "CWE-287: Improper Authentication",
+      description: "Weaknesses in authentication mechanisms that allow attackers to compromise passwords, keys, or session tokens.",
+      prevention: [
+        "Implement **Multi-Factor Authentication (MFA)**.",
+        "Use strong, slow hashing algorithms like **Argon2** or **bcrypt** with unique salts.",
+        "Enforce password complexity and rotation policies.",
+        "Implement account lockout and rate limiting for login attempts."
+      ],
+      icon: Lock
+    },
+    {
+      title: "Insecure Security Headers",
+      term: "CWE-693: Protection Mechanism Failure",
+      description: "Missing or misconfigured HTTP response headers that leave the application vulnerable to various attacks.",
+      prevention: [
+        "**HSTS**: Enforce HTTPS connections (`Strict-Transport-Security`).",
+        "**X-Frame-Options**: Prevent Clickjacking (`DENY` or `SAMEORIGIN`).",
+        "**X-Content-Type-Options**: Prevent MIME-sniffing (`nosniff`).",
+        "**Referrer-Policy**: Control how much referrer information is shared."
+      ],
+      icon: Globe
+    },
+    {
+      title: "Sensitive Data Exposure",
+      term: "CWE-311: Missing Encryption of Sensitive Data",
+      description: "Failure to adequately protect sensitive information like PII, credentials, or financial data.",
+      prevention: [
+        "Encrypt data **at rest** using strong algorithms (AES-256).",
+        "Encrypt data **in transit** using TLS 1.2+.",
+        "Disable caching for pages containing sensitive data.",
+        "Avoid storing sensitive data unless absolutely necessary (Data Minimization)."
+      ],
+      icon: Shield
+    },
+    {
+      title: "Directory Traversal",
+      term: "CWE-22: Improper Limitation of a Pathname to a Restricted Directory",
+      description: "Allows attackers to access files and directories that are stored outside the web root folder.",
+      prevention: [
+        "**Avoid passing user-supplied input** directly to file system APIs.",
+        "Use **Allowlists** for permitted file names and extensions.",
+        "**Normalize paths** before use to resolve `../` sequences.",
+        "Run the application in a **chroot jail** or containerized environment."
+      ],
+      icon: FolderTree
+    },
+    {
+      title: "Command Injection",
+      term: "CWE-77: Improper Neutralization of Special Elements used in a Command",
+      description: "Occurs when an application executes system commands using untrusted input.",
+      prevention: [
+        "**Avoid using shell execution functions** (e.g., `exec`, `system`) with user input.",
+        "Use **built-in library APIs** instead of shell commands (e.g., use a library for image processing instead of calling `ImageMagick` via shell).",
+        "Implement strict input validation using **regular expressions**.",
+        "Use **parameterized APIs** for system calls where possible."
+      ],
+      icon: Terminal
+    },
+    {
+      title: "Misconfigured CORS",
+      term: "CWE-942: Permissive Cross-Domain Policy with Untrusted Domains",
+      description: "Overly permissive Cross-Origin Resource Sharing (CORS) policies that allow malicious sites to interact with the application.",
+      prevention: [
+        "**Avoid using wildcards** (`Access-Control-Allow-Origin: *`) for authenticated endpoints.",
+        "Implement an **Allowlist of trusted origins**.",
+        "Ensure `Access-Control-Allow-Credentials` is only set to `true` when necessary.",
+        "Validate the `Origin` header against the allowlist on the server."
+      ],
+      icon: Share2
+    },
+    {
+      title: "Insecure File Upload",
+      term: "CWE-434: Unrestricted Upload of File with Dangerous Type",
+      description: "Allowing attackers to upload malicious files (e.g., webshells) that can be executed on the server.",
+      prevention: [
+        "**Validate file extensions** against a strict allowlist.",
+        "**Verify MIME types** and file signatures (magic bytes).",
+        "**Rename uploaded files** to random strings to prevent execution.",
+        "Store uploaded files in a **non-executable directory** or external storage (S3)."
+      ],
+      icon: UploadCloud
+    }
+  ];
+
+  return (
+    <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div className="max-w-3xl">
+        <h2 className="text-4xl font-bold text-white mb-4">Building <span className="text-emerald-500">Secure</span> Applications</h2>
+        <p className="text-gray-400 text-lg">A comprehensive guide for developers and security engineers on mitigating the most common web vulnerabilities.</p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-8">
+        {guides.map((guide, idx) => (
+          <motion.div 
+            key={idx}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: idx * 0.1 }}
+            className="bg-zinc-900/50 border border-white/10 rounded-3xl overflow-hidden flex flex-col md:flex-row"
+          >
+            <div className="p-8 md:w-1/3 bg-white/5 border-b md:border-b-0 md:border-r border-white/10 flex flex-col justify-center items-center text-center space-y-4">
+              <div className="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center">
+                <guide.icon className="text-emerald-500" size={32} />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-white">{guide.title}</h3>
+                <p className="text-[10px] font-mono text-emerald-500 mt-2 uppercase tracking-widest">{guide.term}</p>
+              </div>
+            </div>
+            <div className="p-8 md:w-2/3 space-y-6">
+              <div>
+                <h4 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">The Problem</h4>
+                <p className="text-gray-300 text-sm leading-relaxed">{guide.description}</p>
+              </div>
+              <div>
+                <h4 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Remediation & Best Practices</h4>
+                <ul className="space-y-2">
+                  {guide.prevention.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 text-sm text-gray-400">
+                      <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                      <div className="prose-strong:text-emerald-400 prose-strong:font-semibold">
+                        <ReactMarkdown>{item}</ReactMarkdown>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+
+      <div className="bg-emerald-500/10 border border-emerald-500/20 p-8 rounded-3xl flex flex-col md:flex-row items-center gap-6">
+        <div className="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center shrink-0">
+          <ShieldCheck className="text-black" size={32} />
+        </div>
+        <div>
+          <h3 className="text-xl font-bold text-white mb-2">Continuous Security Monitoring</h3>
+          <p className="text-gray-400 text-sm leading-relaxed">Security is not a one-time task but a continuous process. Integrate SentinelAI into your CI/CD pipeline to detect vulnerabilities early in the development lifecycle.</p>
+        </div>
+        <button className="md:ml-auto bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-6 py-3 rounded-xl transition-all whitespace-nowrap">
+          View API Docs
+        </button>
+      </div>
+    </div>
+  );
+};
+
 // --- Auth Pages ---
 
 const AuthPage = ({ type, onSuccess }: { type: 'login' | 'signup', onSuccess: (u: User) => void }) => {
@@ -617,6 +818,7 @@ export default function App() {
                   }} 
                 />
               )}
+              {activeTab === 'guide' && <SecurityGuide />}
             </>
           )}
         </div>
